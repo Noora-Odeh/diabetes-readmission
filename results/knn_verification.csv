@@ -1,5 +1,5 @@
-k,matching_predictions,max_prob_difference
-1,500/500,0.0
-5,500/500,0.0
-15,500/500,0.0
-51,500/500,0.0
+k,matching_predictions,max_prob_difference,time_ours_s,time_sklearn_s
+1,500/500,0.0,4.15,0.11
+5,500/500,0.0,4.15,0.03
+15,500/500,0.0,3.95,0.04
+51,500/500,0.0,4.01,0.06
