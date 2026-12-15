@@ -1,0 +1,51 @@
+column,meaning,type,n_unique,missing_%,action
+encounter_id,Unique ID of the hospital visit,ID,101766,0.0,"Dropped (ID, no medical meaning)"
+patient_nbr,Unique ID of the patient,ID,71518,0.0,Not a feature; used for group split
+race,Patient race,categorical,5,2.2,Kept
+gender,Patient gender,categorical,3,0.0,Kept
+age,"Age group in 10-year bins, e.g. [70-80)",numeric,10,0.0,Converted to number (bin midpoint)
+weight,Weight in pounds,categorical,9,96.9,Dropped (96.9% missing)
+admission_type_id,"Type of admission (e.g. emergency, urgent, elective)",categorical,8,0.0,Kept
+discharge_disposition_id,"Where the patient went after discharge (home, transfer, expired...)",categorical,26,0.0,Rows with expired/hospice removed; one-hot
+admission_source_id,"Source of admission (e.g. physician referral, emergency room)",categorical,17,0.0,Kept
+time_in_hospital,Days between admission and discharge (1-14),numeric,14,0.0,Kept
+payer_code,Insurance / payer,categorical,17,39.6,"Dropped (39.6% missing, not clinical)"
+medical_specialty,Specialty of the admitting physician,categorical,72,49.1,Kept
+num_lab_procedures,Number of lab tests during the visit,numeric,118,0.0,Kept
+num_procedures,Number of procedures other than lab tests,numeric,7,0.0,Kept
+num_medications,Number of distinct medications given,numeric,75,0.0,Kept
+number_outpatient,Outpatient visits in the year before,numeric,39,0.0,Kept
+number_emergency,Emergency visits in the year before,numeric,33,0.0,Kept
+number_inpatient,Inpatient admissions in the year before,numeric,21,0.0,Kept
+diag_1,Primary diagnosis (ICD-9 code),categorical,716,0.0,Grouped into 9 disease categories
+diag_2,Secondary diagnosis (ICD-9 code),categorical,748,0.4,Grouped into 9 disease categories
+diag_3,Additional diagnosis (ICD-9 code),categorical,789,1.4,Grouped into 9 disease categories
+number_diagnoses,Number of diagnoses recorded,numeric,16,0.0,Kept
+max_glu_serum,Glucose serum test result (None = not measured),categorical,4,0.0,Kept
+A1Cresult,HbA1c test result (None = not measured),categorical,4,0.0,Kept
+metformin,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+repaglinide,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+nateglinide,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+chlorpropamide,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+glimepiride,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+acetohexamide,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+glipizide,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+glyburide,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+tolbutamide,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+pioglitazone,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+rosiglitazone,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+acarbose,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+miglitol,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+troglitazone,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+tolazamide,Diabetes drug: No / Steady / Up / Down,categorical,3,0.0,Kept
+examide,Diabetes drug: No / Steady / Up / Down,categorical,1,0.0,Dropped (constant)
+citoglipton,Diabetes drug: No / Steady / Up / Down,categorical,1,0.0,Dropped (constant)
+insulin,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+glyburide-metformin,Diabetes drug: No / Steady / Up / Down,categorical,4,0.0,Kept
+glipizide-metformin,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+glimepiride-pioglitazone,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+metformin-rosiglitazone,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+metformin-pioglitazone,Diabetes drug: No / Steady / Up / Down,categorical,2,0.0,Kept
+change,Was diabetes medication changed (Ch / No),categorical,2,0.0,Kept
+diabetesMed,Was any diabetes medication prescribed (Yes / No),categorical,2,0.0,Kept
+readmitted,"Readmission: <30 days, >30 days, or NO",target,3,0.0,"Target: y = 1 if <30, else 0"

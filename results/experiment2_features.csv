@@ -1,0 +1,4 @@
+setup,KNN (k=51),Logistic Regression
+All features,0.611,0.6447
+PCA (20 components),0.6065,0.6456
+SelectKBest (k=30),0.6238,0.6521

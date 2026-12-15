@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+diabetic_data.csv
+IDS_mapping.csv
