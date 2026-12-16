@@ -1,0 +1,8 @@
+                               precision    recall  f1-score   support
+
+Not readmitted within 30 days       0.91      0.84      0.88     17530
+    Readmitted within 30 days       0.23      0.37      0.28      2188
+
+                     accuracy                           0.79     19718
+                    macro avg       0.57      0.61      0.58     19718
+                 weighted avg       0.84      0.79      0.81     19718
