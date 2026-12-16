@@ -1,5 +1,5 @@
-
 import os
+import warnings
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -29,6 +29,8 @@ from common import (
     build_preprocessor,
     SEED
 )
+
+warnings.filterwarnings("ignore", message="Unknown solver options")
 
 os.makedirs("results", exist_ok=True)
 
@@ -60,7 +62,7 @@ models = {
     ),
 
     "Logistic Regression": LogisticRegression(
-        C=0.01,
+        C=0.1,
         max_iter=1000,
         random_state=SEED
     )
